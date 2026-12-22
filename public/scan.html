@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passport details for {{NAME}}</title>
+<meta property="og:title" content="Passport details for {{NAME}}">
+<meta property="og:description" content="Point your phone at your passport to send its details securely. The picture stays on your phone.">
+<link rel="preload" href="/app/vendor/ocr-b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/app/icon.svg">
+<link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+
+<main id="start" tabindex="-1" class="sign">
+  <h1>{{Name}} needs your passport details</h1>
+  <figure class="page" aria-hidden="true">
+    <span class="face"></span>
+    <span class="text"><i></i><i></i><i></i><i></i></span>
+    <span class="lines">P&lt;UTOERIKSSON&lt;&lt;ANNA&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>L898902C36UTO7408122F1204159ZE184226B&lt;&lt;&lt;&lt;&lt;10</span>
+  </figure>
+  <p class="lead">Open your passport at the photo page. The camera reads the two lines along the bottom.</p>
+  <button id="open" class="main">Open camera</button>
+  <button id="type" class="plain">Type the details in instead</button>
+  <p class="note">The picture never leaves your phone. You check what was read before anything is sent, and only {{NAME}} can read it.</p>
+</main>
+
+<main id="camera" tabindex="-1" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div class="frame" aria-hidden="true"><span></span></div>
+  <div id="found" aria-hidden="true"></div>
+  <p id="status" role="status">Fit the photo page in the frame</p>
+  <div class="controls">
+    <button id="close">Close</button>
+    <label class="button" id="photo">Take a photo instead<input type="file" accept="image/*" capture="environment"></label>
+    <button id="light" aria-pressed="false" hidden>Light</button>
+  </div>
+</main>
+
+<main id="problem" tabindex="-1" class="sign" hidden>
+  <h1 id="what"></h1>
+  <p class="lead" id="fix"></p>
+  <label class="button main" id="snap">Take a photo instead<input type="file" accept="image/*" capture="environment"></label>
+  <button id="retry" class="plain">Try the camera again</button>
+  <button id="type2" class="plain">Type the details in</button>
+</main>
+
+<main id="check" tabindex="-1" hidden>
+  <h1>Check these against your passport</h1>
+  <p id="strips">The strips show what the camera saw. The number and names matter most.</p>
+  <form autocomplete="off">
+    <canvas id="numberShot" hidden role="img" aria-label="The passport number as the camera saw it"></canvas>
+    <label class="wide">Passport number <input name="number" class="ocr" required maxlength="9" pattern="[A-Za-z0-9]{5,9}" title="5 to 9 letters and digits" autocapitalize="characters" spellcheck="false"></label>
+    <canvas id="nameShot" hidden role="img" aria-label="Your name as the camera saw it"></canvas>
+    <label class="wide">Surname <input name="surname" class="ocr" required maxlength="60" autocapitalize="characters" spellcheck="false"></label>
+    <label class="wide">Given names <input name="given" class="ocr" maxlength="60" autocapitalize="characters" spellcheck="false"></label>
+    <label>Date of birth <input name="birthDate" type="date" required></label>
+    <label>Expiry date <input name="expiryDate" type="date" required></label>
+    <label class="wide">Sex <select name="sex" required><option value="">Choose</option><option value="F">Female</option><option value="M">Male</option><option value="X">X or not stated</option></select></label>
+    <label class="wide">Nationality <select name="nationality" required><option value="">Choose</option></select></label>
+    <label class="wide">Country that issued it <select name="issuer" required><option value="">Choose</option></select></label>
+    <p id="error" class="wide" role="alert" hidden></p>
+    <button class="main wide" id="send">Send to {{NAME}}</button>
+    <button class="plain wide" type="button" id="again">Scan again</button>
+  </form>
+</main>
+
+<main id="sent" tabindex="-1" class="sign" hidden>
+  <h1>Sent to {{NAME}}</h1>
+  <p class="lead">You can close this page. It has kept nothing on your phone.</p>
+  <p class="lead" id="gallery" hidden>If your camera saved the photo to your gallery, you may want to delete it.</p>
+  <button id="another" class="plain">Scan another passport</button>
+</main>
+
+<noscript>This page needs JavaScript to read your passport.</noscript>
+<script type="module" src="/app/scan.js"></script>
+</body>
+</html>

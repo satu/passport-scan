@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passport details</title>
+<link rel="icon" href="/app/icon.svg">
+<link rel="stylesheet" href="/app/style.css">
+</head>
+<body class="results">
+
+<header class="sign">
+  <h1 id="title">No passports yet</h1>
+  <p class="lead" id="hint">Send your friends the link. Their details appear here as they come in.</p>
+  <button id="share" class="main">Share the link with your friends</button>
+</header>
+
+<main id="list" aria-live="polite"></main>
+
+<footer>
+  <button id="off" class="danger">Delete everything and switch off</button>
+  <p class="note" id="until"></p>
+</footer>
+
+<script type="module" src="/app/results.js"></script>
+</body>
+</html>
